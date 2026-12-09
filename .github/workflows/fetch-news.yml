@@ -2,7 +2,7 @@ name: Flipper News Fetcher
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '30 3,6,11,15 * * *'
 
   workflow_dispatch:
 

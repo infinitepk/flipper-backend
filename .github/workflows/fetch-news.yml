@@ -2,13 +2,15 @@ name: Flipper News Fetcher
 
 on:
   schedule:
-    - cron: '30 3,6,11,15 * * *'
+    # Runs at 9:13 AM, 12:13 PM, 5:13 PM, and 9:13 PM IST (avoids :00/:30 queue spikes)
+    - cron: '43 3,6,11,15 * * *'
 
   workflow_dispatch:
 
 jobs:
   fetch-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
